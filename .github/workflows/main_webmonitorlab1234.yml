@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     permissions:
       contents: read #This is required for actions/checkout
 
@@ -21,13 +21,13 @@ jobs:
       - name: Set up .NET Core
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '11.x'
+          dotnet-version: '10.x'
 
       - name: Build with dotnet
         run: dotnet build --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish -c Release -o "${{env.DOTNET_ROOT}}/myapp"
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -36,7 +36,7 @@ jobs:
           path: ${{env.DOTNET_ROOT}}/myapp
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     needs: build
     permissions:
       id-token: write #This is required for requesting the JWT
@@ -51,9 +51,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_273858D465B3469DB5DF4B110622C4A3 }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_1B7B44F8367F46A3B53C9D0D946A6DAA }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_DE7E53BE018C49CCA8A2DE5365D37EAF }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_DEE127FE32F647249C9E05FB5A9EBB5E }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_E388726871E245AA9B8534E1CC0603C0 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_CA864A04954146D4A29A808F03491BDC }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
